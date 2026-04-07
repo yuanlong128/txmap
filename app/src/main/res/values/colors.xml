@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="color_4e97e7">#337EFF</color>
+    <color name="blue">#1868FF</color>
+    <color name="text_black">#222222</color>
+    <color name="common_window_background_color">#F4F4F4</color>
+    <color name="feature_main_black">#242424</color>
+    <color name="panda">#FF757575</color>
+    <color name="color_line">#f7f7f7</color>
+    <color name="lighter_gray">#ddd</color>
+    <color name="color_333333">#333333</color>
+    <color name="color_777777">#777777</color>
+    <color name="colorAccent">#000000</color>
+    <color name="color_1677ff">#1677ff</color>
+    <!--透明-->
+    <color name="transparent">#00000000</color>
+    <color name="color_EE5F11">#EE5F11</color>
+    <color name="feature_main">#2698FA</color>
+    <color name="color_f7f7f7">#f7f7f7</color>
+    <color name="color_FF0086FF">#FF0086FF</color>
+    <color name="feedback_hint">#B9B9B9</color>
+</resources>

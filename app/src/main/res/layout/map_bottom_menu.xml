@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/feature_csg_shape_r20_white"
+    android:orientation="vertical"
+    android:padding="10dp"
+    >
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="即将为您跳转第三方软件"
+        android:textSize="18sp"
+        android:layout_gravity="center"
+        />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DDDDDD"
+        />
+
+    <TextView
+        android:id="@+id/tv_amap"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="高德地图"
+        android:textSize="18sp"
+        android:layout_gravity="center"
+        />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DDDDDD"
+        />
+
+    <TextView
+        android:id="@+id/tv_baidumap"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="百度地图"
+        android:textSize="18sp"
+        android:padding="5dp"
+        android:layout_gravity="center"
+        />
+
+</LinearLayout>

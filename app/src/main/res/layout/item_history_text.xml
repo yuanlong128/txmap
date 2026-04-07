@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvItem"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="5dp"
+    android:background="@drawable/z_shape_r6_white"
+    android:textSize="14sp"
+    android:textColor="@color/color_777777"
+    android:layout_marginBottom="10dp"
+    android:layout_marginHorizontal="6dp"/>

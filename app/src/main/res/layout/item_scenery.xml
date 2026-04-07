@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_main"
+    android:layout_width="match_parent"
+    android:layout_height="157dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_shape_r10_white">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="157dp"
+        android:layout_alignParentBottom="true"
+        android:background="@mipmap/ic_gddt_1">
+
+        <TextView
+            android:id="@+id/text_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="18dp"
+            android:text="雁栖湖西山步道"
+            android:textColor="#FF000000"
+            android:layout_toStartOf="@+id/image_head"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <com.xingkongweilai.txmap.view.RatingStarView
+            android:id="@+id/ratingView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:rating="4.5"
+            app:starSize="24dp"
+            app:starPadding="6dp"
+            app:starFillColor="#FFC107"
+            android:layout_below="@+id/text_name"
+            android:layout_marginTop="@dimen/dp_3"
+            android:layout_marginStart="@dimen/dp_10"
+            app:starEmptyColor="#E0E0E0"
+            app:isIndicator="true" />
+        
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_72"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/dp_12"
+            android:layout_toStartOf="@+id/image_head"
+            android:layout_marginEnd="@dimen/dp_5"
+            android:layout_marginStart="@dimen/dp_10"
+            android:background="@mipmap/ic_gddt_2">
+
+            <TextView
+                android:id="@+id/tv_jing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="景点推荐"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:background="@drawable/shape_0086ff_8r"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_11"/>
+
+            <TextView
+                android:id="@+id/text_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="一边是碧波荡漾的湖水，一边是郁葱的山峦，呼吸间都是清新自然味道。"
+                android:textColor="#FF000000"
+                android:textSize="12sp"
+                android:layout_below="@+id/tv_jing"
+                android:layout_marginTop="@dimen/dp_3"
+                android:layout_marginHorizontal="@dimen/dp_7"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+
+
+        </RelativeLayout>
+
+        <ImageView
+            android:id="@+id/image_head"
+            android:layout_width="@dimen/dp_125"
+            android:layout_height="167dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:layout_marginBottom="@dimen/dp_4"
+            android:scaleType="fitXY"
+            android:src="@mipmap/ic_gddt_55" />
+
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

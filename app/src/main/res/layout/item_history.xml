@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_57">
+    
+    <ImageView
+        android:layout_width="@dimen/dp_14"
+        android:layout_height="@dimen/dp_16"
+        android:src="@mipmap/ic_gddt_12"
+        android:layout_marginTop="@dimen/dp_12"/>
+
+    <TextView
+        android:id="@+id/tv_local"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="光谷步行街"
+        android:textColor="#FF000000"
+        android:textSize="15sp"
+        android:layout_marginStart="@dimen/dp_30"/>
+
+    <TextView
+        android:id="@+id/tv_localdetails"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="湖北省武汉市洪山区珞瑜路726号"
+        android:textColor="#FF6A6A6A"
+        android:textSize="12sp"
+        android:layout_below="@+id/tv_local"
+        android:layout_marginStart="@dimen/dp_30"/>
+
+</RelativeLayout>

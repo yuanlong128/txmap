@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.xingkongweilai.txmap.ui.main.activity.CommonPlacesActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_44"
+            android:layout_marginTop="@dimen/dp_44">
+
+            <ImageView
+                android:id="@+id/iv_back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="@dimen/dp_10"
+                android:src="@mipmap/icon_back_blacks"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:text="常用地点"
+                android:textColor="#FF000000"
+                android:textSize="18sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_jia"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_76"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_20"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="visible">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_jiating"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_48"
+                android:layout_centerVertical="true"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_jia"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_9" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_jia"
+                    android:text="添加家庭地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_jia2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_20"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="visible">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_one"
+                android:layout_width="276dp"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_jia2"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_9" />
+
+                <TextView
+                    android:id="@+id/tv_localjia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_jia2"
+                    android:text="添加家庭地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/img_delete"
+                android:layout_width="@dimen/dp_18"
+                android:layout_height="@dimen/dp_18"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/dp_29"
+                android:layout_marginEnd="@dimen/dp_19"
+                android:src="@mipmap/ic_gddt_13" />
+
+            <TextView
+                android:id="@+id/tv_fang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_one"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_20"
+                android:text="通勤方式"
+                android:textColor="#FF000000"
+                android:textSize="17sp" />
+
+            <RelativeLayout
+                android:id="@+id/rl_two"
+                android:layout_width="@dimen/dp_67"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fang"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:background="@drawable/shape_7r_1a0086ff">
+
+                <ImageView
+                    android:id="@+id/img_che"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_13"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_18" />
+
+                <TextView
+                    android:id="@+id/tv_jias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_che"
+                    android:text="驾车"
+                    android:textColor="#FF0086FF"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rl_four"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fang"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_three"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_qixing"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_21" />
+
+                <TextView
+                    android:id="@+id/tv_qis"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_qixing"
+                    android:text="骑行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_three"
+                android:layout_width="@dimen/dp_92"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fang"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_two"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_jiao"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_17" />
+
+                <TextView
+                    android:id="@+id/tv_gong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_jiao"
+                    android:text="公共交通"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_five"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fang"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_four"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_buxing"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_15" />
+
+                <TextView
+                    android:id="@+id/tv_bux"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_buxing"
+                    android:text="步行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_dh3"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_40"
+                android:layout_below="@id/rl_five"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:background="@mipmap/ic_gddt_22">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:text="开始导航"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_gong"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_76"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_10"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="visible">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_gongsi"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_48"
+                android:layout_centerVertical="true"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_gong"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_8" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_gong"
+                    android:text="添加公司地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_gong2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_20"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="gone">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_ones"
+                android:layout_width="276dp"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_gong2"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_8" />
+
+                <TextView
+                    android:id="@+id/tv_localgong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_gong2"
+                    android:text="添加公司地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/img_deletes"
+                android:layout_width="@dimen/dp_18"
+                android:layout_height="@dimen/dp_18"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/dp_29"
+                android:layout_marginEnd="@dimen/dp_19"
+                android:src="@mipmap/ic_gddt_13" />
+
+            <TextView
+                android:id="@+id/tv_fangs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_ones"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_20"
+                android:text="通勤方式"
+                android:textColor="#FF000000"
+                android:textSize="17sp" />
+
+            <RelativeLayout
+                android:id="@+id/rl_six"
+                android:layout_width="@dimen/dp_67"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangs"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:background="@drawable/shape_7r_1a0086ff">
+
+                <ImageView
+                    android:id="@+id/img_ches"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_13"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_18" />
+
+                <TextView
+                    android:id="@+id/tv_jia2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_ches"
+                    android:text="驾车"
+                    android:textColor="#FF0086FF"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_eight"
+                android:layout_width="@dimen/dp_92"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangs"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_six"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_jiaos"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_17" />
+
+                <TextView
+                    android:id="@+id/tv_gong2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_jiaos"
+                    android:text="公共交通"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_seven"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangs"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_eight"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_qixings"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_21" />
+
+                <TextView
+                    android:id="@+id/tv_qi2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_qixings"
+                    android:text="骑行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rl_nine"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangs"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_seven"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_buxings"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_15" />
+
+                <TextView
+                    android:id="@+id/tv_bu2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_buxings"
+                    android:text="步行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_dh"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_40"
+                android:layout_below="@id/rl_nine"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:background="@mipmap/ic_gddt_22">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:text="开始导航"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_chang"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_76"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_10"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="visible">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_changyong"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_48"
+                android:layout_centerVertical="true"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_chang"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_7" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_chang"
+                    android:text="添加常用地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_chang2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dp_15"
+            android:layout_marginTop="@dimen/dp_20"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginBottom="@dimen/dp_20"
+            android:background="@drawable/bg_shape_r10_white"
+            android:visibility="gone">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_oness"
+                android:layout_width="276dp"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_14"
+                android:background="@drawable/shape_10r_f6f8fb">
+
+
+                <ImageView
+                    android:id="@+id/img_chang2"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_15"
+                    android:src="@mipmap/ic_gddt_7" />
+
+                <TextView
+                    android:id="@+id/tv_localchang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:layout_toRightOf="@+id/img_chang2"
+                    android:text="添加常用地点"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:lines="1"
+                    android:ellipsize="end"
+                    android:textColor="#FF555555"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/img_deletess"
+                android:layout_width="@dimen/dp_18"
+                android:layout_height="@dimen/dp_18"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/dp_29"
+                android:layout_marginEnd="@dimen/dp_19"
+                android:src="@mipmap/ic_gddt_13" />
+
+            <TextView
+                android:id="@+id/tv_fangss"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_oness"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_20"
+                android:text="通勤方式"
+                android:textColor="#FF000000"
+                android:textSize="17sp" />
+
+            <RelativeLayout
+                android:id="@+id/rl_sixs"
+                android:layout_width="@dimen/dp_67"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangss"
+                android:layout_marginStart="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:background="@drawable/shape_7r_1a0086ff">
+
+                <ImageView
+                    android:id="@+id/img_chess"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_13"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_18" />
+
+                <TextView
+                    android:id="@+id/tv_jia3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_chess"
+                    android:text="驾车"
+                    android:textColor="#FF0086FF"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_eights"
+                android:layout_width="@dimen/dp_92"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangss"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_sixs"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_jiaoss"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_17" />
+
+                <TextView
+                    android:id="@+id/tv_gong3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_jiaoss"
+                    android:text="公共交通"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_sevens"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangss"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_eights"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_qixingss"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_21" />
+
+                <TextView
+                    android:id="@+id/tv_qi3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_qixingss"
+                    android:text="骑行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rl_nines"
+                android:layout_width="@dimen/dp_69"
+                android:layout_height="@dimen/dp_34"
+                android:layout_below="@+id/tv_fangss"
+                android:layout_marginStart="@dimen/dp_7"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_toRightOf="@+id/rl_sevens"
+                android:background="@drawable/shape_7r_f4f4f4">
+
+                <ImageView
+                    android:id="@+id/img_buxingss"
+                    android:layout_width="@dimen/dp_16"
+                    android:layout_height="@dimen/dp_16"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_10"
+                    android:src="@mipmap/ic_gddt_15" />
+
+                <TextView
+                    android:id="@+id/tv_bu3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/dp_4"
+                    android:layout_toRightOf="@+id/img_buxingss"
+                    android:text="步行"
+                    android:textColor="#FF333333"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_dh2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_40"
+                android:layout_below="@id/rl_nines"
+                android:layout_marginHorizontal="@dimen/dp_14"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:background="@mipmap/ic_gddt_22">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:text="开始导航"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+
+
+</ScrollView>

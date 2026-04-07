@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="RatingStarView">
+        <attr name="rating" format="float" />
+        <attr name="starSize" format="dimension" />
+        <attr name="starPadding" format="dimension" />
+        <attr name="starFillColor" format="color" />
+        <attr name="starEmptyColor" format="color" />
+        <attr name="isIndicator" format="boolean" />
+    </declare-styleable>
+</resources>

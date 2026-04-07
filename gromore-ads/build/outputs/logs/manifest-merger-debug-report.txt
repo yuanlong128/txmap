@@ -1,0 +1,34 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:2:1-12:12
+INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:2:1-12:12
+	package
+		INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:4:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:5:22-76
+uses-permission#${applicationId}.openadsdk.permission.TT_PANGOLIN
+ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:6:5-89
+	android:name
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:6:22-86
+permission#${applicationId}.openadsdk.permission.TT_PANGOLIN
+ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:8:5-10:47
+	android:protectionLevel
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:10:9-44
+	android:name
+		ADDED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml:9:9-73
+uses-sdk
+INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml
+INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/mike/AndroidStudioProjects/gaodemap/gromore-ads/src/main/AndroidManifest.xml
