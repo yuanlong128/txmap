@@ -1,6 +1,8 @@
 package com.xingkongweilai.txmap.ui.main.activity
 
 import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -9,6 +11,8 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import com.amap.api.maps.MapsInitializer
 import com.xingkongweilai.txmap.databinding.ActivityRecipeSearchBinding
 import com.xingkongweilai.txmap.ui.main.adapter.SeaHistoryAdapter
 import com.xingkongweilai.txmap.utils.MmkvUtils
@@ -24,6 +28,33 @@ class RecipeSearchActivity : AppCompatActivity() {
     // 关键修改1：保存SeaHistoryAdapter引用，方便后续刷新
     private lateinit var seaHistoryAdapter: SeaHistoryAdapter
     private lateinit var startForResult: ActivityResultLauncher<Intent>
+    
+    // 定位权限相关
+    private val permissions = arrayOf(
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION
+    )
+    
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        var grantedAll = true
+        permissions.entries.forEach { entry ->
+            if (!entry.value) {
+                grantedAll = false
+            }
+        }
+        
+        if (grantedAll) {
+            // 权限获取成功，执行搜索
+            val searchContent = binding.etSearch.text.toString().trim()
+            if (searchContent.isNotEmpty()) {
+                initRecipe(searchContent)
+            }
+        } else {
+            Toast.makeText(this, "定位权限未授权", Toast.LENGTH_SHORT).show()
+        }
+    }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,6 +73,9 @@ class RecipeSearchActivity : AppCompatActivity() {
 
         initView()
         initData()
+
+        MapsInitializer.updatePrivacyAgree(this, true)
+        MapsInitializer.updatePrivacyShow(this, true, true)
     }
 
     private fun initView() {
@@ -70,8 +104,15 @@ class RecipeSearchActivity : AppCompatActivity() {
                         // 刷新布局显示状态（有数据则显示）
                         updateHistoryLayoutVisibility()
                     }
-                    // 执行搜索逻辑
-                    initRecipe(searchContent)
+                    
+                    // 检查定位权限
+                    if (checkPermissions()) {
+                        // 权限已授予，执行搜索
+                        initRecipe(searchContent)
+                    } else {
+                        // 权限未授予，申请权限
+                        requestPermissionLauncher.launch(permissions)
+                    }
                 } else {
                     Toast.makeText(this, "请输入搜索内容", Toast.LENGTH_SHORT).show()
                 }
@@ -101,7 +142,14 @@ class RecipeSearchActivity : AppCompatActivity() {
             }
             // 关键修改5：初始化并保存SeaHistoryAdapter引用
             seaHistoryAdapter = SeaHistoryAdapter(historyList) { itemData, position ->
-                initRecipe(itemData)
+                // 检查定位权限
+                if (checkPermissions()) {
+                    // 权限已授予，执行搜索
+                    initRecipe(itemData)
+                } else {
+                    // 权限未授予，申请权限
+                    requestPermissionLauncher.launch(permissions)
+                }
             }
             adapter = seaHistoryAdapter
             // 保留原有事件拦截逻辑
@@ -132,6 +180,20 @@ class RecipeSearchActivity : AppCompatActivity() {
     }
 
     private fun initData() {}
+
+    /**
+     * 检查定位权限
+     */
+    private fun checkPermissions(): Boolean {
+        return ActivityCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED &&
+                ActivityCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ) == PackageManager.PERMISSION_GRANTED
+    }
 
 //    private fun showAd(adType: String) {
 //        ShowAdCommon.showInteractionAd(this, adType)

@@ -13,20 +13,28 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.example.gromoreads.GroMoreAdEvent;
+import com.example.gromoreads.GroMoreFullScreenListener;
+import com.example.gromoreads.GroMoreSdk;
+
 /**
  * 基础 Activity 类，统一处理沉浸式布局
  */
 public abstract class BaseActivity extends AppCompatActivity {
 
+    private GroMoreSdk.AdHandle fullScreenAdHandle;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
         // 开启沉浸式布局
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        
+
         // 设置默认的状态栏和导航栏图标颜色（深色）
         setSystemBarLightMode(true);
+
+        showAd();
     }
 
     /**
@@ -63,4 +71,48 @@ public abstract class BaseActivity extends AppCompatActivity {
             controller.setAppearanceLightNavigationBars(isLight);
         }
     }
+
+    private void showAd(){
+        if (!shouldShowAd()){
+            return;
+        }
+        fullScreenAdHandle = GroMoreSdk.showFullScreenAd(this,new GroMoreFullScreenListener(){
+            public void onShown() {
+
+            }
+
+            @Override
+            public void onClosed() {
+                destroyFullScreenAdOnly();
+            }
+
+            @Override
+            public void onSkippedVideo() {
+                destroyFullScreenAdOnly();
+            }
+
+            @Override
+            public void onError(int code, String message) {
+                destroyFullScreenAdOnly();
+            }
+
+            @Override
+            public void onStatusChanged(GroMoreAdEvent event) {
+
+            }
+        });
+
+    }
+
+    protected boolean shouldShowAd(){
+        return true;
+    }
+
+    private void destroyFullScreenAdOnly() {
+        if (fullScreenAdHandle != null) {
+            fullScreenAdHandle.destroy();
+            fullScreenAdHandle = null;
+        }
+    }
+
 }

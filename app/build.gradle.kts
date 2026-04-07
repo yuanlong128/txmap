@@ -25,7 +25,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("baixi01.jks")
+            storeFile = file("hfxkwl.jks")
             storePassword = "123456"
             keyPassword = "123456"
             keyAlias = "app"

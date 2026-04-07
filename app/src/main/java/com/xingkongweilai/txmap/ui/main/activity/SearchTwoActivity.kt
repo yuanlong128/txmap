@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.amap.api.maps.MapsInitializer
 import com.xingkongweilai.txmap.MainApplication
 import com.xingkongweilai.txmap.R
 import com.xingkongweilai.txmap.databinding.ActivitySearchTwoBinding
@@ -42,6 +43,9 @@ class SearchTwoActivity : AppCompatActivity() {
         binding = ActivitySearchTwoBinding.inflate(layoutInflater)
         setContentView(binding.root)
         rvSearchResult = findViewById(R.id.rec_search_result)
+
+        MapsInitializer.updatePrivacyAgree(this, true)
+        MapsInitializer.updatePrivacyShow(this, true, true)
 
         initViews()
         initLogic()

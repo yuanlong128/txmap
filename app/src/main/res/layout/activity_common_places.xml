@@ -86,7 +86,7 @@
             android:layout_marginHorizontal="@dimen/dp_15"
             android:layout_marginTop="@dimen/dp_20"
             android:background="@drawable/bg_shape_r10_white"
-            android:visibility="visible">
+            android:visibility="gone">
 
 
             <RelativeLayout

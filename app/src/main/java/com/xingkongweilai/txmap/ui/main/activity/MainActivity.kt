@@ -5,15 +5,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.xingkongweilai.txmap.databinding.ActivityMainBinding
-import com.xingkongweilai.txmap.ui.main.vm.MainViewModel
 import com.amap.api.maps.MapsInitializer
 import com.gyf.immersionbar.ImmersionBar
+import com.xingkongweilai.txmap.databinding.ActivityMainBinding
+import com.xingkongweilai.txmap.ui.main.base.BaseActivity
+import com.xingkongweilai.txmap.ui.main.vm.MainViewModel
 
 /**
  *  主页
  */
-class MainActivity : AppCompatActivity() {
+open class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val TAG = "MainActivity"
@@ -66,6 +67,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun initData() {
 
+    }
+
+    override fun shouldShowAd(): Boolean {
+        return false
     }
 
     inner class MainFragmentStateAdapter(fragmentActivity: FragmentActivity) :

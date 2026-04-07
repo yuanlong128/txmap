@@ -71,6 +71,7 @@ class FoodFragment : Fragment(), PoiSearchV2.OnPoiSearchListener, AMapLocationLi
             if (isGranted) {
                 binding.btnLocaltion.visibility = View.GONE
                 initLocation()
+                initList()
 
             } else {
                 Toast.makeText(context, "$permissionName 权限被拒绝", Toast.LENGTH_SHORT).show()
@@ -97,7 +98,7 @@ class FoodFragment : Fragment(), PoiSearchV2.OnPoiSearchListener, AMapLocationLi
             initList()
             initLocation()
         } else {
-            Toast.makeText(requireContext(), "需要位置权限才能获取附近美食", Toast.LENGTH_SHORT).show()
+//            Toast.makeText(requireContext(), "需要位置权限才能获取附近美食", Toast.LENGTH_SHORT).show()
         }
 
         binding.rlSou.setOnClickListener {

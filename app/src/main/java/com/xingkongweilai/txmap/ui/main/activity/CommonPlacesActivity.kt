@@ -214,18 +214,22 @@ class CommonPlacesActivity : AppCompatActivity() {
             0 -> { // 驾车
                 binding.rlTwo.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvJias.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgChe.setImageResource(R.mipmap.ic_gddt_18)
             }
             1 -> { // 公共交通
                 binding.rlThree.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvGong.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgJiao.setImageResource(R.mipmap.ic_gddt_16)
             }
             2 -> { // 骑行
                 binding.rlFour.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvQis.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgQixing.setImageResource(R.mipmap.ic_gddt_20)
             }
             3 -> { // 步行
                 binding.rlFive.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvBux.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgBuxing.setImageResource(R.mipmap.ic_gddt_14)
             }
         }
     }
@@ -236,6 +240,11 @@ class CommonPlacesActivity : AppCompatActivity() {
         binding.rlThree.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlFour.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlFive.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
+
+        binding.imgChe.setImageResource(R.mipmap.ic_gddt_19)
+        binding.imgGong.setImageResource(R.mipmap.ic_gddt_17)
+        binding.imgQixing.setImageResource(R.mipmap.ic_gddt_21)
+        binding.imgBuxing.setImageResource(R.mipmap.ic_gddt_15)
         
         binding.tvJias.setTextColor(resources.getColor(R.color.color_333333))
         binding.tvGong.setTextColor(resources.getColor(R.color.color_333333))
@@ -253,18 +262,22 @@ class CommonPlacesActivity : AppCompatActivity() {
             0 -> { // 驾车
                 binding.rlSix.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvJia2.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgChes.setImageResource(R.mipmap.ic_gddt_18)
             }
             1 -> { // 公共交通
                 binding.rlEight.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvGong2.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgJiaos.setImageResource(R.mipmap.ic_gddt_16)
             }
             2 -> { // 骑行
                 binding.rlSeven.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvQi2.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgQixings.setImageResource(R.mipmap.ic_gddt_20)
             }
             3 -> { // 步行
                 binding.rlNine.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvBu2.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgBuxings.setImageResource(R.mipmap.ic_gddt_14)
             }
         }
     }
@@ -275,6 +288,11 @@ class CommonPlacesActivity : AppCompatActivity() {
         binding.rlEight.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlSeven.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlNine.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
+
+        binding.imgChes.setImageResource(R.mipmap.ic_gddt_19)
+        binding.imgJiaos.setImageResource(R.mipmap.ic_gddt_17)
+        binding.imgQixings.setImageResource(R.mipmap.ic_gddt_21)
+        binding.imgBuxings.setImageResource(R.mipmap.ic_gddt_15)
         
         binding.tvJia2.setTextColor(resources.getColor(R.color.color_333333))
         binding.tvGong2.setTextColor(resources.getColor(R.color.color_333333))
@@ -292,18 +310,22 @@ class CommonPlacesActivity : AppCompatActivity() {
             0 -> { // 驾车
                 binding.rlSixs.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvJia3.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgChess.setImageResource(R.mipmap.ic_gddt_18)
             }
             1 -> { // 公共交通
                 binding.rlEights.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvGong3.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgJiaoss.setImageResource(R.mipmap.ic_gddt_16)
             }
             2 -> { // 骑行
                 binding.rlSevens.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvQi3.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgQixingss.setImageResource(R.mipmap.ic_gddt_20)
             }
             3 -> { // 步行
                 binding.rlNines.setBackgroundResource(R.drawable.shape_7r_1a0086ff)
                 binding.tvBu3.setTextColor(resources.getColor(R.color.color_FF0086FF))
+                binding.imgBuxingss.setImageResource(R.mipmap.ic_gddt_14)
             }
         }
     }
@@ -314,6 +336,11 @@ class CommonPlacesActivity : AppCompatActivity() {
         binding.rlEights.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlSevens.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
         binding.rlNines.setBackgroundResource(R.drawable.shape_7r_f4f4f4)
+
+        binding.imgChess.setImageResource(R.mipmap.ic_gddt_19)
+        binding.imgJiaoss.setImageResource(R.mipmap.ic_gddt_17)
+        binding.imgQixingss.setImageResource(R.mipmap.ic_gddt_21)
+        binding.imgBuxingss.setImageResource(R.mipmap.ic_gddt_15)
         
         binding.tvJia3.setTextColor(resources.getColor(R.color.color_333333))
         binding.tvGong3.setTextColor(resources.getColor(R.color.color_333333))

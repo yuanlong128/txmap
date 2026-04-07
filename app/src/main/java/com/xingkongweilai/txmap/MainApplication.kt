@@ -5,11 +5,15 @@ import android.app.Application
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import com.amap.api.location.AMapLocationClient
+import com.example.gromoreads.GroMoreAdEvent
+import com.tencent.bugly.crashreport.CrashReport
+import com.xingkongweilai.ads.gromore.GroMoreSdkConfig
+import com.xingkongweilai.ads.gromore.GroMoreSlotConfig
 import com.xingkongweilai.txmap.ui.main.activity.MainActivity
 import com.xingkongweilai.txmap.ui.splash.SplashActivity
 import com.xingkongweilai.txmap.utils.MmkvUtils
 import com.xingkongweilai.txmap.view.LocationSnapshot
-import com.tencent.bugly.crashreport.CrashReport
 import java.util.UUID
 
 class MainApplication : Application(), Application.ActivityLifecycleCallbacks {
@@ -30,6 +34,24 @@ class MainApplication : Application(), Application.ActivityLifecycleCallbacks {
         MmkvUtils.init(baseContext)
         generateEventUUID()
         registerActivityLifecycleCallbacks(this)
+
+        AMapLocationClient.updatePrivacyShow(this, true, true)
+        AMapLocationClient.updatePrivacyAgree(this, true)
+
+        val slotConfig = GroMoreSlotConfig.Builder()
+            .setSplashCodeId("103996720")
+            .setRewardCodeId("YOUR_REWARD_CODE_ID")
+            .setFeedCodeId("YOUR_FEED_CODE_ID")
+            .setDrawCodeId("YOUR_DRAW_CODE_ID")
+            .setFullScreenCodeId("103995999")
+            .setBannerCodeId("YOUR_BANNER_CODE_ID")
+            .build()
+
+        val sdkConfig: GroMoreSdkConfig? = GroMoreSdkConfig.Builder("5811208", "你的应用名称")
+            .setAdsEnabled(true)
+            .setDebug(false)
+            .setSlotConfig(slotConfig)
+            .build()
     }
 
     override fun onActivityCreated(p0: Activity, p1: Bundle?) {
@@ -69,4 +91,5 @@ class MainApplication : Application(), Application.ActivityLifecycleCallbacks {
         val uuid = UUID.randomUUID()
         MmkvUtils.putString("log_event", uuid.toString())
     }
+
 }
