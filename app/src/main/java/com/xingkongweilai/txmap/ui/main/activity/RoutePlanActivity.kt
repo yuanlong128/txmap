@@ -3,10 +3,7 @@ package com.xingkongweilai.txmap.ui.main.activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
-import android.view.Gravity
 import android.view.View
-import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -36,6 +33,7 @@ import com.amap.api.services.route.DriveRouteResult
 import com.amap.api.services.route.RideRouteResult
 import com.amap.api.services.route.RouteSearch
 import com.amap.api.services.route.WalkRouteResult
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.xingkongweilai.txmap.R
 import com.xingkongweilai.txmap.databinding.ActivityNavigationBinding
 import com.xingkongweilai.txmap.ui.main.base.BaseActivity
@@ -629,113 +627,71 @@ class RoutePlanActivity : BaseActivity(), RouteSearch.OnRouteSearchListener, AMa
     }
 
     private fun startNavigation() {
-        Log.d("RoutePlanActivity", "startNavigation() called, currentMode: $currentMode, startPlace: $startPlace, endPlace: $endPlace, routeOptions.size: ${routeOptions.size}")
-        
-        if (currentMode == TravelMode.BUS) {
-            Log.d("RoutePlanActivity", "Bus mode, returning")
-            // 公交模式：直接显示路线信息，不需要弹出Toast
-            // 路线信息已经在rl_gongjiao中显示
-            return
-        }
+        val start = startPlace ?: return
+        val end = endPlace ?: return
 
-        val start = startPlace ?: run {
-            Log.d("RoutePlanActivity", "startPlace is null, returning")
-            return
-        }
-        val end = endPlace ?: run {
-            Log.d("RoutePlanActivity", "endPlace is null, returning")
-            return
-        }
+        val mCurrentLocation = LatLng(start.latitude, start.longitude)
+        val mEndLocation = LatLng(end.latitude, end.longitude)
 
-        Log.d("RoutePlanActivity", "Showing map selection popup")
-        // 弹出地图选择弹窗
-        showMapSelectionPopup(start, end)
-    }
-
-    /**
-     * 显示地图选择弹窗
-     */
-    private fun showMapSelectionPopup(start: MapPlace, end: MapPlace) {
+        // 弹出地图选择弹窗（和你 image_dh 一模一样）
+        val bottomSheetDialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.map_bottom_menu, null)
-        
-        val popupWindow = PopupWindow(
-            view,
-            300,
-            android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        
-        popupWindow.showAtLocation(binding.root, Gravity.CENTER, 0, 0)
-        
-        // 点击高德地图
-        view.findViewById<TextView>(R.id.tv_amap).setOnClickListener {
-            openAmapNavigation(start, end)
-            popupWindow.dismiss()
+        bottomSheetDialog.setContentView(view)
+
+        // 高德地图
+        view.findViewById<View>(R.id.tv_amap).setOnClickListener {
+            bottomSheetDialog.dismiss()
+            openNavigationApp("amap", mCurrentLocation, mEndLocation)
         }
-        
-        // 点击百度地图
-        view.findViewById<TextView>(R.id.tv_baidumap).setOnClickListener {
-            openBaiduMapNavigation(start, end)
-            popupWindow.dismiss()
+
+        // 百度地图
+        view.findViewById<View>(R.id.tv_baidumap).setOnClickListener {
+            bottomSheetDialog.dismiss()
+            openNavigationApp("baidu", mCurrentLocation, mEndLocation)
         }
+
+        bottomSheetDialog.show()
     }
 
-    /**
-     * 打开高德地图导航
-     */
-    private fun openAmapNavigation(start: MapPlace, end: MapPlace) {
+
+    private fun openNavigationApp(appType: String, startPoint: LatLng, endPoint: LatLng) {
+        val intent = Intent()
         try {
-            val uri = Uri.parse(
-                "amapuri://route/plan?sourceApplication=appname&slat=${start.latitude}&slon=${start.longitude}&sname=${Uri.encode(start.title)}&dlat=${end.latitude}&dlon=${end.longitude}&dname=${Uri.encode(end.title)}&dev=0&t=${getAmapNaviType()}"
-            )
-            val intent = Intent(Intent.ACTION_VIEW, uri)
-            intent.addCategory(Intent.CATEGORY_DEFAULT)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (appType == "amap") {
+                intent.action = "android.intent.action.VIEW"
+                intent.addCategory("android.intent.category.DEFAULT")
+                intent.data = Uri.parse(String.format(
+                    "amapuri://route/plan/?dlat=%f&dlon=%f&dname=%s&slat=%f&slon=%f&sname=我的位置&dev=0&t=0",
+                    endPoint.latitude, endPoint.longitude,
+                    endPlace?.title ?: "目的地",
+                    startPoint.latitude, startPoint.longitude
+                ))
+            } else if (appType == "baidu") {
+                // GCJ02 转 BD09
+                val bdStart = gcj02ToBd09(startPoint.latitude, startPoint.longitude)
+                val bdEnd = gcj02ToBd09(endPoint.latitude, endPoint.longitude)
+                intent.data = Uri.parse(String.format(
+                    "baidumap://map/direction?origin=latlng:%f,%f|name:我的位置&destination=latlng:%f,%f|name:%s&mode=driving&coord_type=bd09ll",
+                    bdStart.latitude, bdStart.longitude,
+                    bdEnd.latitude, bdEnd.longitude,
+                    endPlace?.title ?: "目的地"
+                ))
+            }
             startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(this, "未安装高德地图", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "未安装对应的地图应用", Toast.LENGTH_SHORT).show()
         }
     }
 
-    /**
-     * 打开百度地图导航
-     */
-    private fun openBaiduMapNavigation(start: MapPlace, end: MapPlace) {
-        try {
-            val uri = Uri.parse(
-                "baidumap://map/direction?origin=name:${Uri.encode(start.title)}|latlng:${start.latitude},${start.longitude}&destination=name:${Uri.encode(end.title)}|latlng:${end.latitude},${end.longitude}&mode=${getBaiduNaviType()}"
-            )
-            val intent = Intent(Intent.ACTION_VIEW, uri)
-            intent.addCategory(Intent.CATEGORY_DEFAULT)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(this, "未安装百度地图", Toast.LENGTH_SHORT).show()
-        }
-    }
 
-    /**
-     * 获取高德地图导航类型
-     */
-    private fun getAmapNaviType(): Int {
-        return when (currentMode) {
-            TravelMode.DRIVE -> 0 // 驾车
-            TravelMode.RIDE -> 2 // 骑行
-            TravelMode.WALK -> 3 // 步行
-            else -> 0
-        }
-    }
-
-    /**
-     * 获取百度地图导航类型
-     */
-    private fun getBaiduNaviType(): String {
-        return when (currentMode) {
-            TravelMode.DRIVE -> "driving" // 驾车
-            TravelMode.RIDE -> "riding" // 骑行
-            TravelMode.WALK -> "walking" // 步行
-            else -> "driving"
-        }
+    private fun gcj02ToBd09(lat: Double, lon: Double): LatLng {
+        val x = lon
+        val y = lat
+        val z = Math.sqrt(x * x + y * y) + 0.00002 * Math.sin(y * Math.PI * 3000.0 / 180.0)
+        val theta = Math.atan2(y, x) + 0.000003 * Math.cos(x * Math.PI * 3000.0 / 180.0)
+        val bdLon = z * Math.cos(theta) + 0.0065
+        val bdLat = z * Math.sin(theta) + 0.006
+        return LatLng(bdLat, bdLon)
     }
 
     override fun onDriveRouteSearched(res: DriveRouteResult?, code: Int) {
